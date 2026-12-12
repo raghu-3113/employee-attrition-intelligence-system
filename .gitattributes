@@ -1,0 +1,2 @@
+# Keep the checked-in sample hash stable on Windows and Linux.
+data/employee_attrition.csv text eol=lf

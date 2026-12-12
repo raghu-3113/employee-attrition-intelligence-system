@@ -1,0 +1,69 @@
+{
+  "version": 2,
+  "data_sha256": "31d527608eab56c0f20058a3b2fe0102a5f86d575d20cd0fe7b1ab638c961892",
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "xgboost": "3.4.1"
+  },
+  "seed": 42,
+  "folds": 5,
+  "development_rows": 1176,
+  "cross_validation": {
+    "Logistic regression": {
+      "mean": {
+        "average_precision": 0.6472901451326349,
+        "roc_auc": 0.8375334968709268,
+        "brier": 0.09141956865270703
+      },
+      "sd": {
+        "average_precision": 0.059093055620208335,
+        "roc_auc": 0.03299955162173704,
+        "brier": 0.007494512249524953
+      }
+    },
+    "XGBoost": {
+      "mean": {
+        "average_precision": 0.5959707470998584,
+        "roc_auc": 0.8161953491635565,
+        "brier": 0.09910984337329865
+      },
+      "sd": {
+        "average_precision": 0.05332589307776302,
+        "roc_auc": 0.03683557302892811,
+        "brier": 0.006975464782281226
+      }
+    },
+    "Random forest": {
+      "mean": {
+        "average_precision": 0.574497773892157,
+        "roc_auc": 0.8134548800859248,
+        "brier": 0.10390247770645977
+      },
+      "sd": {
+        "average_precision": 0.06836633057087153,
+        "roc_auc": 0.04049367265501075,
+        "brier": 0.006323471719839986
+      }
+    }
+  },
+  "selected": "Logistic regression",
+  "holdout": {
+    "rows": 294,
+    "exits": 47,
+    "average_precision": 0.5896748400013373,
+    "roc_auc": 0.8103195796364888,
+    "brier": 0.09773286426988928,
+    "at_0.5": {
+      "precision": 0.75,
+      "recall": 0.3191489361702128,
+      "f1": 0.44776119402985076,
+      "tp": 15,
+      "tn": 242,
+      "fp": 5,
+      "fn": 32
+    }
+  }
+}
