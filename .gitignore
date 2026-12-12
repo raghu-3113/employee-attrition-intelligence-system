@@ -13,6 +13,6 @@ htmlcov/
 .streamlit/secrets.toml
 *.pkl
 *.joblib
-data/*.csv
+*.csv
 !data/employee_attrition.csv
 .DS_Store

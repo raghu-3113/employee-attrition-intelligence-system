@@ -119,6 +119,10 @@ def sidebar(frame: pd.DataFrame, pages: list, current: str) -> pd.DataFrame:
         if not show_filters:
             st.html("<style>.st-key-hidden_filters {display:none}</style>")
             st.caption("Evaluation always uses the fixed development and holdout splits.")
-        st.html("""<div class="rail-note"><b>Sample dataset</b><br>
-        Historical records for learning and analysis. Keep employment decisions separate.</div>""")
+        st.html("""<div class="rail-note"><b>Fictional IBM HR sample</b><br>
+        For education only. Do not use for employment decisions.<br>
+        <a href="https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset"
+           target="_blank" rel="noopener noreferrer">Source</a> ·
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL</a> ·
+        <a href="https://opendatacommons.org/licenses/dbcl/1-0/" target="_blank" rel="noopener noreferrer">DbCL</a></div>""")
     return cohort(frame, department, overtime, tenure)

@@ -1,8 +1,8 @@
 # Employee Attrition Intelligence System
 
-A Streamlit dashboard for exploring who left a workforce sample, comparing attrition models and explaining individual scores. It uses 1,470 historical records, including 237 departures. Every score comes from a model that excluded that record during fitting.
+A Streamlit dashboard for exploring who left a workforce sample, comparing attrition models and explaining individual scores. It uses 1,470 fictional records from [IBM’s HR sample](data/README.md), including 237 departures. Every score comes from a model that excluded that record during fitting.
 
-[Run locally](#run-locally) · [Model results](#model-results) · [Interview guide](docs/interview.md) · [Engineering review](docs/review.md)
+[Open the dashboard](https://employee-attrition-intelligence-system-j2gwo8jkucucpgmjmfk4wx.streamlit.app/) · [Run locally](#run-locally) · [Model results](#model-results) · [Interview guide](docs/interview.md) · [Engineering review](docs/review.md)
 
 ![Workforce overview with tenure, retention, department and overtime comparisons](images/dashboard_homepage.png)
 
@@ -10,7 +10,7 @@ A Streamlit dashboard for exploring who left a workforce sample, comparing attri
 
 - **Workforce overview** — Filter by department, overtime and tenure. Compare rates with counts, inspect satisfaction and work-life balance, and export the cohort summary.
 - **Risk explorer** — Inspect a sample row with logistic regression or XGBoost. Compare signed SHAP values with average influence across the selected cohort. Change three inputs in a separate scenario and download only the selected score band.
-- **Model evaluation** — Compare validation results, then move the threshold to see how many departures the model misses and how many false alarms it raises.
+- **Model evaluation** — Inspect holdout calibration and compare validation results. Move the threshold to see how many departures the model misses and how many false alarms it raises.
 
 For example, 127 of 416 people with overtime left (30.5%), compared with 110 of 1,054 without overtime (10.4%). A staffing analyst could investigate differences in shift coverage, roles and tenure. The sample cannot establish that overtime caused the gap.
 
@@ -122,11 +122,11 @@ The last command refreshes `models/metrics.json`. Tests independently repeat the
 
 ## Deploy on Streamlit Community Cloud
 
-Select `raghu-3113/employee-attrition-intelligence-system`, the branch containing this version, `streamlit_app.py` and Python 3.12. Keep the root `requirements.txt` and `.streamlit/config.toml`. No secrets are needed. Verify all three pages and one filtered CSV after deployment. The [original Cloud link](https://employee-attrition-intelligence-system-j2gwo8jkucucpgmjmfk4wx.streamlit.app/) may require sign-in and may serve a different revision.
+Select `raghu-3113/employee-attrition-intelligence-system`, branch `main`, `streamlit_app.py` and Python 3.12. Keep the root `requirements.txt` and `.streamlit/config.toml`. No secrets are needed. Verify all three pages and one filtered CSV after deployment. [Community Cloud monitors the selected branch](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/edit-your-app) and updates the app when changes land.
 
 ## Limitations and next steps
 
-The original dataset source, reuse terms, observation period and income currency are undocumented. The split reuses a previously studied dataset. A small holdout and potential proxy features limit generalization. SHAP describes model behavior, and a scenario changes model inputs only. Before considering operational use, establish data rights, a time-based target, a fresh evaluation cohort, calibration checks, subgroup error analysis and access controls.
+The fictional source has no documented forecast horizon or verified income currency. The split reuses a previously studied dataset. A small holdout and potential proxy features limit generalization. SHAP describes model behavior, and a scenario changes model inputs only. The [independent evaluation guide](docs/validation.md) covers cohort selection, the offline validation command and privacy controls. Real-world use would require a time-based target, external validation, subgroup error analysis and access controls.
 
 ## Author and attribution
 
@@ -135,4 +135,4 @@ B.Tech, Artificial Intelligence & Data Science · Unified Mentor internship
 
 [Original project report (PDF)](reports/employee_attrition_project_report.pdf) · [Editable report (DOCX)](reports/employee_attrition_project_report.docx)
 
-No license file is included. Confirm permission with the author before reusing the code or data.
+The [sample data](data/README.md) comes from IBM HR Analytics Employee Attrition & Performance on Kaggle. The database is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) and its contents under [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/). No separate software license has been specified.

@@ -50,6 +50,7 @@ review(load_data())
         default_timeout=25,
     ).run()
     assert not app.exception
-    assert app.dataframe[-1].value.Flagged.tolist() == [15, 5]
+    assert app.dataframe[1].value.Flagged.tolist() == [15, 5]
+    assert app.dataframe[-1].value.Rows.sum() == 294
     app.slider[0].set_value(0).run()
-    assert app.dataframe[-1].value.Flagged.tolist() == [47, 247]
+    assert app.dataframe[1].value.Flagged.tolist() == [47, 247]

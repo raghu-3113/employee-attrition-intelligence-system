@@ -19,9 +19,9 @@ The historical and revised results use different preprocessing and evaluation pr
 
 - Ran all five notebooks in order with fresh Python 3.12 kernels. The notebooks consume the same source and modules as the app.
 - Installed the runtime in a separate clean environment, checked dependency compatibility and exercised the overview and XGBoost. A development environment audit with `pip-audit` reported no known vulnerabilities at the time of the check.
-- Ran Ruff lint and formatting checks and 19 pytest tests. The tests include benchmark reproduction, SHAP additivity for all 1,470 rows of each interactive model, invalid data, an empty cohort, filters, scenario isolation and the confusion matrix.
+- Ran Ruff lint and formatting checks and 23 pytest tests. The tests include benchmark reproduction, SHAP additivity for all 1,470 rows of each interactive model, invalid data, an empty cohort, filters, scenario isolation and the confusion matrix.
 - In Chromium, verified page navigation, Sales summary counts, a 20-row Sales high-band XGBoost download, a scenario change without a CSV change, sample selection, reset and a threshold change. Checked horizontal overflow at 360, 390, 820, 1,024 and 1,280 pixels. Captured the README screenshots at 1,500 × 1,080.
-- Verified the local Streamlit health endpoint and the first [GitHub Actions run](https://github.com/raghu-3113/employee-attrition-intelligence-system/actions/runs/49008561146). The original Cloud URL redirected through authentication. No production deployment was changed. Windows, macOS, private HR data and external validation remain untested.
+- Verified the local Streamlit health endpoint and the first [GitHub Actions run](https://github.com/raghu-3113/employee-attrition-intelligence-system/actions/runs/49008561146). A browser check confirmed that the public app was accessible and its source control linked to `main/streamlit_app.py`. Windows, macOS, private HR data and external validation remain untested.
 
 ## Change inventory
 
@@ -29,6 +29,7 @@ Paths are relative to the repository root. The old generated files and screensho
 
 | Status | Files |
 | --- | --- |
+| Added · source and validation | `.gitattributes`, `attrition/verify_source.py`, `attrition/validation.py`, `tests/test_validation.py`, `data/README.md`, `docs/validation.md` |
 | Added · core | `attrition/__init__.py`, `attrition/data.py`, `attrition/model.py`, `attrition/evaluate.py`, `attrition/analytics.py`, `models/metrics.json` |
 | Added · dashboard | `attrition/ui.py`, `attrition/overview.py`, `attrition/explorer.py`, `attrition/charts.py`, `attrition/style.css`, `attrition/mark.svg`, `.streamlit/config.toml` |
 | Added · tests and setup | `tests/conftest.py`, `tests/test_model.py`, `tests/test_analytics.py`, `tests/test_app.py`, `pyproject.toml`, `requirements-dev.txt`, `.github/workflows/ci.yml` |
@@ -61,4 +62,4 @@ Explore employee attrition with Streamlit, compare three classifiers, inspect ou
 
 ## Maintenance
 
-Use a feature branch. Run the [local checks](../README.md#reproduce-and-test) before opening a pull request. Update the metrics and model notes together if features or configurations change. Use only the bundled sample for screenshots and test fixtures. Verify dataset provenance and reuse rights before wider distribution.
+Use a feature branch. Run the [local checks](../README.md#reproduce-and-test) before opening a pull request. Update the metrics and model notes together if features or configurations change. Use only the bundled sample for screenshots and test fixtures. Preserve the [dataset attribution and licenses](../data/README.md) when distributing the sample.

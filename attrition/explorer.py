@@ -9,6 +9,7 @@ from attrition.data import features
 from attrition.evaluate import read_report, threshold_metrics
 from attrition.model import DEFAULT_MODEL, LINEAR, TREES, Predictions, score, split
 from attrition.ui import cards, chart, download, heading, panel
+from attrition.validation import calibration
 
 
 @st.cache_resource(
@@ -63,7 +64,7 @@ def explorer(frame: pd.DataFrame, all_rows: pd.DataFrame) -> None:
         with st.container(width="content"):
             heading(
                 "Risk explorer",
-                f"Inspect out-of-sample scores for {len(frame):,} historical records.",
+                f"Inspect out-of-sample scores for {len(frame):,} fictional records.",
                 "Model insights",
             )
         name = st.selectbox("Scoring model", [LINEAR, TREES], width=225)
@@ -229,6 +230,29 @@ def review(all_rows: pd.DataFrame) -> None:
             ],
             hide_index=True,
             width="stretch",
+        )
+    with st.expander("Holdout calibration"):
+        st.write(
+            "Compare the average score with the fraction who left in each group. "
+            "Groups include the upper endpoint. Small groups give uncertain estimates."
+        )
+        bins = calibration(all_rows.loc[test, "Attrition"], scores)
+        for column in ["predicted", "observed"]:
+            bins[column] = bins[column].map("{:.1%}".format)
+        st.dataframe(
+            bins.rename(
+                columns={
+                    "score_range": "Score range",
+                    "rows": "Rows",
+                    "predicted": "Mean score",
+                    "observed": "Left",
+                }
+            ),
+            hide_index=True,
+            width="stretch",
+        )
+        st.caption(
+            "These are internal results on a fictional sample. Independent performance remains unknown."
         )
     with st.expander("Scoring method and limitations"):
         st.write(

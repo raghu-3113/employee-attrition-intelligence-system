@@ -2,7 +2,7 @@
 
 ## A short introduction
 
-“I built an interactive workforce analytics project during my Unified Mentor internship. The current version separates historical attrition rates from model scores. It compares three classifiers on the same development folds and explains each displayed score using a model that never fitted that row. The most important result is the cost of the decision threshold. At 50%, the model found 15 of 47 departures and missed 32.”
+“I built an interactive workforce analytics project during my Unified Mentor internship. The current version separates observed attrition rates in a fictional IBM sample from model scores. It compares three classifiers on the same development folds and explains each displayed score using a model that never fitted that row. The most important result is the cost of the decision threshold. At 50%, the model found 15 of 47 departures and missed 32.”
 
 ## A three-minute walkthrough
 
@@ -48,6 +48,10 @@ The app computes the cohort once for both analytical pages. Tables, feature summ
 ### Why fit on demand instead of storing the model?
 
 At this scale the six small fits are practical on the first scoring request. Caching eliminates repeated fits while exploring records. Removing the legacy pickle avoids loading executable serialized objects and removes the possibility of pairing an old model with a new encoding. At larger scale I would train offline, version the fitted preprocessing and estimator together, sign artifacts, test compatibility and monitor distribution shifts.
+
+### How do you know where the data came from?
+
+I reproduced the bundled CSV byte for byte from the [Kaggle v1 IBM sample](../data/README.md). Removing four columns and mapping the target to 0 and 1 accounts for all differences. These are fictional records. The mean prediction in the lowest holdout group was 3.6%, while 7.1% left. That gap is a reason to check calibration separately from ranking. I added an [offline evaluator](validation.md) for future independent testing.
 
 ### What would you require before real use?
 
