@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from attrition.data import features, load_data, validate
-from attrition.evaluate import metrics, read_report, threshold_metrics
+from attrition.evaluate import evaluate, metrics, read_report, threshold_metrics
 from attrition.model import DEFAULT_MODEL, TREES, folds, score, split
 
 
@@ -49,9 +49,9 @@ def test_feature_contract(data):
 def test_every_score_omits_its_own_row(data, predictions):
     train, test = split(data.Attrition)
     assert len(test) == 294 and len(train) == 1176
-    for i, (fit, evaluate) in enumerate([*folds(data.Attrition.loc[train]), (train, test)]):
-        assert fit.intersection(test).empty and fit.intersection(evaluate).empty
-        assert predictions.fold_id.loc[evaluate].eq(i).all()
+    for i, (fit, validation) in enumerate([*folds(data.Attrition.loc[train]), (train, test)]):
+        assert fit.intersection(test).empty and fit.intersection(validation).empty
+        assert predictions.fold_id.loc[validation].eq(i).all()
         scaler = predictions.models[i]["features"].named_transformers_["num"]
         assert scaler.n_samples_seen_ == len(fit)
         assert scaler.mean_[0] == pytest.approx(data.loc[fit, "DistanceFromHome"].mean())
@@ -84,3 +84,12 @@ def test_benchmark_matches_cached_scores(data, predictions):
     assert threshold_metrics(actual, scores, 1)["tp"] == 0
     with pytest.raises(ValueError):
         threshold_metrics(actual, scores, 1.1)
+
+
+def test_development_comparison_reproduces():
+    saved = read_report()
+    current = evaluate()
+    assert current["selected"] == saved["selected"]
+    for name, results in current["cross_validation"].items():
+        for statistic, scores in results.items():
+            assert scores == pytest.approx(saved["cross_validation"][name][statistic], abs=1e-5)
