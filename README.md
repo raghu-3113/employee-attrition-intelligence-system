@@ -19,6 +19,8 @@ For example, 127 of 416 people with overtime left (30.5%), compared with 110 of 
 
 ## Check the demo link
 
+Streamlit may put an idle demo to sleep. If you see a wake-up prompt, select it and wait for the dashboard to load.
+
 On GitHub, **Actions → Check the demo link** opens the README link in a signed-out Chrome session. It checks the workforce overview, group analysis and retention summary. The same check runs when a pull request changes this README.
 
 ## Run locally
