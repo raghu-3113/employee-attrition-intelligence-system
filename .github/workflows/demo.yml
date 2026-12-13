@@ -1,0 +1,66 @@
+name: Check the demo link
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - README.md
+      - .github/workflows/demo.yml
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright==1.56.0
+      - name: Open the linked app in Chrome
+        shell: python
+        run: |
+          import re
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          links = re.findall(r"\((https://[a-z0-9-]+\.streamlit\.app/?)\)", readme)
+          assert len(links) == 1, "Expected one Streamlit demo link"
+          with sync_playwright() as runner:
+              browser = runner.chromium.launch(channel="chrome")
+              page = browser.new_page()
+              page.set_default_timeout(30000)
+              page.goto(links[0], wait_until="domcontentloaded")
+              # Free apps can be asleep when a first-time visitor arrives.
+              requested_wake = False
+              for attempt in range(65):
+                  if attempt in (5, 30, 60):
+                      print("Waiting for", page.title(), flush=True)
+                  if not requested_wake:
+                      for frame in page.frames:
+                          wake = frame.get_by_role("button", name=re.compile(
+                              r"get this app back up|wake (?:this )?app|wake up", re.I
+                          ))
+                          if wake.count() == 1 and wake.is_visible():
+                              wake.click()
+                              requested_wake = True
+                              print("Requested startup of the sleeping app", flush=True)
+                              break
+                  app = next((f for f in page.frames if f.get_by_text("Workforce overview", exact=True).count()), None)
+                  if app:
+                      break
+                  page.wait_for_timeout(2000)
+              if not app:
+                  for frame in page.frames:
+                      if frame.locator("body").count():
+                          print(frame.locator("body").inner_text(timeout=3000)[:240])
+                  raise AssertionError("The linked app did not load Workforce overview")
+              app.get_by_text("Attrition by group", exact=True).wait_for()
+              app.get_by_text("Retention split", exact=True).wait_for()
+              print("Verified", links[0], "in a signed-out browser")
+              browser.close()

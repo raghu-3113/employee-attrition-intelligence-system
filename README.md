@@ -2,7 +2,7 @@
 
 A Streamlit dashboard for exploring who left a workforce sample, comparing attrition models and explaining individual scores. It uses 1,470 fictional records from [IBM’s HR sample](data/README.md), including 237 departures. Every score comes from a model that excluded that record during fitting.
 
-[Open the dashboard](https://employee-attrition-intelligence-system-j2gwo8jkucucpgmjmfk4wx.streamlit.app/) · [Run locally](#run-locally) · [Model results](#model-results) · [Interview guide](docs/interview.md) · [Engineering review](docs/review.md)
+[Open the workforce dashboard](https://employee-attrition-intelligence-system-j2gwo8jkucucpgmjmfk4wx.streamlit.app/) · [Run locally](#run-locally) · [Model results](#model-results) · [Interview guide](docs/interview.md) · [Engineering review](docs/review.md)
 
 ![Workforce overview with tenure, retention, department and overtime comparisons](images/dashboard_homepage.png)
 
@@ -16,6 +16,12 @@ For example, 127 of 416 people with overtime left (30.5%), compared with 110 of 
 
 > **Scope**
 > This is an educational analysis of a fixed snapshot. It has no documented forecast horizon, live HR connection or independent organizational validation. Do not use these scores for employment decisions.
+
+## Check the demo link
+
+Streamlit may put an idle demo to sleep. If you see a wake-up prompt, select it and wait for the dashboard to load.
+
+On GitHub, **Actions → Check the demo link** opens the README link in a signed-out Chrome session. It checks the workforce overview, group analysis and retention summary. The same check runs when a pull request changes this README.
 
 ## Run locally
 
